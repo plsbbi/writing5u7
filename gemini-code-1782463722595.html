@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - Gamified Test Premium</title>
+    <!-- Nhúng font chữ tròn trịa, thân thiện với học sinh -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(-45deg, #6C5CE7, #FDCB6E, #00B894, #FF7675);
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-dark: #2D3436;
+            --card-shadow: 0 10px 0 #DFE6E9;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-dark);
+            position: relative;
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M9 20c0-1.657 1.343-3 3-3s3 1.343 3 3-1.343 3-3 3-3-1.343-3-3zm32 20c0-1.657 1.343-3 3-3s3 1.343 3 3-1.343 3-3 3-3-1.343-3-3zM15 42c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2zm28-26c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2zM30 6c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3zm0 42c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3zM6 30c0-1.657 1.343-3 3-3s3 1.343 3 3-1.343 3-3 3-3-1.343-3-3zm42 0c0-1.657 1.343-3 3-3s3 1.343 3 3-1.343 3-3 3-3-1.343-3-3z' fill='%23ffffff'/%3E%3C/svg%3E");
+            animation: patternFloat 30s linear infinite;
+        }
+
+        @keyframes patternFloat {
+            0% { background-position: 0 0; }
+            100% { background-position: 500px 500px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            z-index: 10;
+        }
+
+        .teacher-heading {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 18px;
+            border-radius: 20px;
+            display: table;
+            margin: 0 auto 15px auto;
+            letter-spacing: 0.5px;
+        }
+
+        .alert-box {
+            background: #FFF9E6;
+            border: 4px dashed #FF9F43;
+            border-radius: 18px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .alert-box h3 {
+            color: #D35400;
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .alert-box p {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #57606F;
+        }
+
+        .alert-box span {
+            display: block;
+            margin-top: 6px;
+            color: #FF4757;
+            font-weight: 900;
+        }
+
+        .exercise-title {
+            background: #2F3542;
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin: 35px 0 18px 0;
+            box-shadow: 0 5px 0 #1E222B;
+            line-height: 1.4;
+        }
+
+        .quiz-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--card-shadow);
+            border: 3px solid #E2E8F0;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-bottom: 6px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 14px 18px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            outline: none;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(.locked) {
+            transform: scale(1.012);
+            border-color: #6C5CE7;
+        }
+
+        .option-btn:active:not(.locked) {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .option-btn.correct-state {
+            background-color: #E8F8F0 !important;
+            border-color: var(--correct-color) !important;
+            border-bottom: 6px solid #00B359 !important;
+            color: #007D3F !important;
+        }
+
+        .option-btn.wrong-state {
+            background-color: #FFEBEB !important;
+            border-color: var(--wrong-color) !important;
+            border-bottom: 6px solid #D63031 !important;
+            color: #C0392B !important;
+        }
+
+        .option-btn.locked {
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            background: #F8F9FA;
+            border-left: 6px solid #6C5CE7;
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-box h4 {
+            color: #6C5CE7;
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .exp-step {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .shake-effect {
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .submit-all-btn {
+            background: var(--correct-color);
+            color: white;
+            border: none;
+            border-bottom: 6px solid #00A854;
+            padding: 16px 45px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto 60px auto;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            transition: transform 0.1s;
+        }
+
+        .submit-all-btn:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-body {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #6C5CE7;
+            margin-bottom: 10px;
+        }
+
+        #score-display {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #FDCB6E;
+            margin: 15px 0;
+        }
+
+        #comment-display {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #57606F;
+            line-height: 1.5;
+        }
+
+        .close-modal-btn {
+            margin-top: 25px;
+            background: #6C5CE7;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <div class="teacher-heading">Giáo viên tạo: Ms Lê Hằng English</div>
+        
+        <div class="alert-box">
+            <h3>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h3>
+            <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+            <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+            <span>* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-wrapper"></div>
+
+        <button class="submit-all-btn" onclick="evaluateTotalScore()">🎉 NỘP BÀI TỔNG KẾT 🎉</button>
+    </div>
+
+    <!-- Popup Kết quả -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-body">
+            <div class="modal-title">Kết Quả Bài Làm</div>
+            <div id="score-display">0/0</div>
+            <div id="comment-display"></div>
+            <button class="close-modal-btn" onclick="closeResultModal()">Làm lại bài thi 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const masterQuizData = [
+            // EXERCISE 17
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "1. Chọn câu sắp xếp đúng từ các từ sau:\nare / There / vegetables / and fruit / some / in / kitchen / the /.",
+                options: [
+                    { text: "There are some vegetables and fruit in the kitchen.", isCorrect: true },
+                    { text: "There are some fruit and vegetables in kitchen the.", isCorrect: false },
+                    { text: "There some vegetables and fruit are in the kitchen.", isCorrect: false },
+                    { text: "Kitchen the has some vegetables and fruit are there.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Có một vài loại rau củ và trái cây ở trong nhà bếp.",
+                    step2: "Phân tích cấu trúc: Sử dụng cấu trúc chỉ sự tồn tại 'There is/are + danh từ + cụm trạng ngữ chỉ nơi chốn'.",
+                    step3: "Tại sao đúng: 'There are' đi với danh từ số nhiều 'some vegetables and fruit', theo sau là cụm giới từ chỉ địa điểm chính xác 'in the kitchen'.",
+                    step4: "Tại sao sai: Các phương án còn lại đặt sai vị trí của mạo từ 'the' hoặc đảo lộn động từ tobe."
+                }
+            },
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "2. Chọn câu sắp xếp đúng từ các từ sau:\nHow / is / much / bowl / of / a / beef noodles soup / ?",
+                options: [
+                    { text: "How much beef noodles soup is a bowl of?", isCorrect: false },
+                    { text: "How much is a bowl of beef noodles soup?", isCorrect: true },
+                    { text: "How much a bowl of beef noodles soup is?", isCorrect: false },
+                    { text: "How is much a bowl of beef noodles soup?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Một tô bún/phở bò có giá bao nhiêu tiền vậy?",
+                    step2: "Phân tích cấu trúc: Cấu trúc hỏi giá tiền với danh từ số ít: 'How much is + danh từ số ít?'.",
+                    step3: "Tại sao đúng: 'a bowl of beef noodles soup' đóng vai trò là một cụm danh từ số ít đứng sau động từ tobe 'is'.",
+                    step4: "Tại sao sai: Các phương án khác vi phạm quy tắc đảo ngữ của câu hỏi hoặc đặt sai vị trí từ nghi vấn 'How much'."
+                }
+            },
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "3. Chọn câu sắp xếp đúng từ các từ sau:\nhometown / your / “bánh xèo” / popular / Is / in / ?",
+                options: [
+                    { text: "Is popular \"bánh xèo\" in your hometown?", isCorrect: false },
+                    { text: "Is your hometown popular in \"bánh xèo\"?", isCorrect: false },
+                    { text: "Is \"bánh xèo\" popular in your hometown?", isCorrect: true },
+                    { text: "\"Bánh xèo\" is popular in your hometown is?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Món bánh xèo có phổ biến ở quê hương của bạn không?",
+                    step2: "Phân tích cấu trúc: Câu hỏi Yes/No với tính từ: 'Is + Chủ ngữ + Tính từ + Trạng ngữ?'.",
+                    step3: "Tại sao đúng: 'bánh xèo' là chủ ngữ, 'popular' là tính từ đi kèm giới từ 'in + địa điểm'.",
+                    step4: "Tại sao sai: Các phương án khác đặt sai trật tự tính từ đứng trước chủ ngữ hoặc dịch sai logic ý nghĩa câu."
+                }
+            },
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "4. Chọn câu sắp xếp đúng từ các từ sau:\na great source / Cooking blogs / of / information / are / recipes / about /.",
+                options: [
+                    { text: "Cooking blogs are a great source of information about recipes.", isCorrect: true },
+                    { text: "Cooking blogs are about recipes a great source of information.", isCorrect: false },
+                    { text: "Recipes are a great source of information about cooking blogs.", isCorrect: false },
+                    { text: "Cooking blogs is a great source of information about recipes.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Các trang nhật ký nấu ăn (blogs) là một nguồn thông tin tuyệt vời về các công thức nấu nướng.",
+                    step2: "Phân tích cấu trúc: Cấu trúc câu khẳng định 'S + V + O'. 'a source of something about something'.",
+                    step3: "Tại sao đúng: Chủ ngữ 'Cooking blogs' là số nhiều đi với 'are', cụm danh từ bổ nghĩa bổ trợ đúng trật tự logic.",
+                    step4: "Tại sao sai: Phương án khác dùng sai động từ 'is' cho chủ ngữ số nhiều hoặc đảo lộn nghĩa gốc của câu."
+                }
+            },
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "5. Chọn câu sắp xếp đúng từ các từ sau:\nmaking / people / enjoy / Some / at / their own meals / home /.",
+                options: [
+                    { text: "Some people enjoy to make their own meals at home.", isCorrect: false },
+                    { text: "Some people enjoy making their own meals at home.", isCorrect: true },
+                    { text: "Some people enjoy making at home their own meals.", isCorrect: false },
+                    { text: "Some people makes their own meals enjoy at home.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Một số người thích tự nấu ăn tại nhà.",
+                    step2: "Phân tích cấu trúc: Cấu trúc đi với động từ chỉ sở thích: 'enjoy + V-ing' (thích làm việc gì).",
+                    step3: "Tại sao đúng: Theo sau 'enjoy' là danh động từ 'making', cụm trạng ngữ 'at home' đặt cuối câu.",
+                    step4: "Tại sao sai: Phương án khác dùng 'to make' sau enjoy là sai ngữ pháp nghiêm trọng."
+                }
+            },
+            {
+                exercise: "Exercise 17: Reorder the words and phrases to make sentences",
+                question: "6. Chọn câu sắp xếp đúng từ các từ sau:\nfor / is / Vietnam / famous / and delicious / its / traditional dishes /.",
+                options: [
+                    { text: "Vietnam is famous for its traditional and delicious dishes.", isCorrect: true },
+                    { text: "Vietnam is famous with its traditional and delicious dishes.", isCorrect: false },
+                    { text: "Vietnam are famous for its traditional and delicious dishes.", isCorrect: false },
+                    { text: "Traditional and delicious dishes is famous for its Vietnam.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Việt Nam nổi tiếng vì các món ăn truyền thống và thơm ngon.",
+                    step2: "Phân tích cấu trúc: Cấu trúc tính từ đi kèm giới từ cố định: 'be famous for something' (nổi tiếng vì cái gì).",
+                    step3: "Tại sao đúng: Chủ ngữ 'Vietnam' số ít đi với 'is', tính từ song hành kết nối bằng 'and' bổ nghĩa cho danh từ 'dishes'.",
+                    step4: "Tại sao sai: Phương án khác dùng sai giới từ 'famous with' hoặc sai động từ tobe."
+                }
+            },
+
+            // EXERCISE 18
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "1. Đặt câu hỏi đúng dựa trên gợi ý: meat / we / need",
+                options: [
+                    { text: "How many meat do we need?", isCorrect: false },
+                    { text: "How much meat do we need?", isCorrect: true },
+                    { text: "How much meat we need?", isCorrect: false },
+                    { text: "How many meat we need?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'meat' (thịt) là một danh từ không đếm được.",
+                    step2: "Cấu trúc đặt câu: Danh từ không đếm được phải đi kèm từ để hỏi 'How much'. Công thức: How much + N (không đếm được) + do/does + S + V?",
+                    step3: "Tại sao đúng: Đáp án sử dụng 'How much meat' kết hợp mượn trợ động từ 'do' cho chủ ngữ 'we'.",
+                    step4: "Tại sao sai: Dùng 'How many' với danh từ không đếm được là sai."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "2. Đặt câu hỏi đúng dựa trên gợi ý: spring rolls / she / want to eat",
+                options: [
+                    { text: "How many spring rolls does she want to eat?", isCorrect: true },
+                    { text: "How much spring rolls does she want to eat?", isCorrect: false },
+                    { text: "How many spring rolls do she want to eat?", isCorrect: false },
+                    { text: "How many spring rolls she wants to eat?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'spring rolls' (nem rán/chả giò) là danh từ đếm được số nhiều (có đuôi -s).",
+                    step2: "Cấu trúc đặt câu: Danh từ đếm được số nhiều đi kèm với 'How many'. Chủ ngữ số ít 'she' mượn trợ động từ 'does'.",
+                    step3: "Tại sao đúng: Cấu trúc chuẩn xác hoàn chỉnh cả về từ hỏi lẫn chia trợ động từ.",
+                    step4: "Tại sao sai: Dùng sai 'How much' hoặc mượn sai trợ động từ 'do' cho ngôi 'she'."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "3. Đặt câu hỏi đúng dựa trên gợi ý: apple juice / Mai / drink / every day",
+                options: [
+                    { text: "How many apple juice does Mai drink every day?", isCorrect: false },
+                    { text: "How much apple juice Mai drinks every day?", isCorrect: false },
+                    { text: "How much apple juice does Mai drink every day?", isCorrect: true },
+                    { text: "How much apple juice do Mai drink every day?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'apple juice' (nước ép táo) là danh từ dạng chất lỏng, không đếm được.",
+                    step2: "Cấu trúc đặt câu: Đi với 'How much'. Chủ ngữ số ít 'Mai' yêu cầu mượn trợ động từ 'does'.",
+                    step3: "Tại sao đúng: Đảm bảo đầy đủ từ hỏi 'How much', đảo trợ động từ 'does' lên trước chủ ngữ 'Mai'.",
+                    step4: "Tại sao sai: Phương án khác thiếu trợ động từ hoặc chia sai thành 'do'."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "4. Đặt câu hỏi đúng dựa trên gợi ý: stars / there / in the sky",
+                options: [
+                    { text: "How many stars are there in the sky?", isCorrect: true },
+                    { text: "How much stars are there in the sky?", isCorrect: false },
+                    { text: "How many stars there are in the sky?", isCorrect: false },
+                    { text: "How many stars is there in the sky?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'stars' (những ngôi sao) là danh từ đếm được số nhiều.",
+                    step2: "Cấu trúc câu hỏi tồn tại: 'How many + N số nhiều + are there + thành phần phụ?'.",
+                    step3: "Tại sao đúng: Sử dụng 'How many stars' kết hợp đảo cấu trúc 'are there' chuẩn xác.",
+                    step4: "Tại sao sai: Dùng sai 'How much' hoặc chưa đảo ngữ 'there are' thành câu hỏi."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "5. Đặt câu hỏi đúng dựa trên gợi ý: kilos of oranges / your mother / bought",
+                options: [
+                    { text: "How many kilos of oranges did your mother buy?", isCorrect: true },
+                    { text: "How much kilos of oranges did your mother buy?", isCorrect: false },
+                    { text: "How many kilos of oranges your mother bought?", isCorrect: false },
+                    { text: "How many kilos of oranges does your mother buy last time?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích cụm từ: 'kilos' (các cân) là danh từ đếm được số nhiều. Động từ 'bought' chia ở thì quá khứ đơn.",
+                    step2: "Cấu trúc câu hỏi quá khứ: 'How many + N số nhiều + did + S + V nguyên mẫu?'.",
+                    step3: "Tại sao đúng: Mượn trợ động từ quá khứ 'did' và đưa động từ 'bought' về nguyên mẫu 'buy'.",
+                    step4: "Tại sao sai: Chưa mượn trợ động từ quá khứ hoặc dùng sai từ hỏi lượng."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "6. Đặt câu hỏi đúng dựa trên gợi ý: money / we / need / buy / that house",
+                options: [
+                    { text: "How many money do we need to buy that house?", isCorrect: false },
+                    { text: "How much money do we need to buy that house?", isCorrect: true },
+                    { text: "How much money we need to buy that house?", isCorrect: false },
+                    { text: "How much money do we need buy that house?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'money' (tiền bạc) là danh từ không đếm được đặc trưng trong tiếng Anh.",
+                    step2: "Cấu trúc bổ trợ: Động từ 'need' yêu cầu cấu trúc hành động 'need + to V'.",
+                    step3: "Tại sao đúng: Đi với 'How much money', trợ động từ 'do' và cấu trúc chỉ mục đích đầy đủ 'to buy'.",
+                    step4: "Tại sao sai: Dùng sai 'How many money' hoặc thiếu giới từ 'to' trước động từ nguyên mẫu."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "7. Đặt câu hỏi đúng dựa trên gợi ý: apples / we / have",
+                options: [
+                    { text: "How much apples do we have?", isCorrect: false },
+                    { text: "How many apples do we have?", isCorrect: true },
+                    { text: "How many apples we have?", isCorrect: false },
+                    { text: "How many apples does we have?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'apples' (những quả táo) là danh từ đếm được số nhiều.",
+                    step2: "Cấu trúc câu hỏi: 'How many + N số nhiều + do/does + S + have?'.",
+                    step3: "Tại sao đúng: Dùng 'How many apples' và mượn đúng trợ động từ 'do' đi với chủ ngữ 'we'.",
+                    step4: "Tại sao sai: Dùng sai từ hỏi lượng 'How much' hoặc chia sai trợ động từ thành 'does'."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "8. Đặt câu hỏi đúng dựa trên gợi ý: sugar / you / need",
+                options: [
+                    { text: "How much sugar do you need?", isCorrect: true },
+                    { text: "How many sugar do you need?", isCorrect: false },
+                    { text: "How much sugar you need?", isCorrect: false },
+                    { text: "How much sugar does you need?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'sugar' (đường ăn) thuộc nhóm danh từ chất bột không đếm được.",
+                    step2: "Cấu trúc câu hỏi: Đi kèm từ hỏi số lượng 'How much'.",
+                    step3: "Tại sao đúng: Phối hợp từ hỏi 'How much' và mượn trợ động từ 'do' đi với chủ ngữ 'you' chuẩn ngữ pháp.",
+                    step4: "Tại sao sai: Dùng sai 'How many' hoặc thiếu thành phần trợ động từ của câu hỏi."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "9. Đặt câu hỏi đúng dựa trên gợi ý: milk / Nga / need",
+                options: [
+                    { text: "How much milk do Nga need?", isCorrect: false },
+                    { text: "How many milk does Nga need?", isCorrect: false },
+                    { text: "How much milk does Nga need?", isCorrect: true },
+                    { text: "How much milk Nga needs?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'milk' (sữa) là danh từ dạng chất lỏng không đếm được.",
+                    step2: "Cấu trúc câu hỏi: Đi với 'How much'. Chủ ngữ tên riêng 'Nga' (số ít) yêu cầu trợ động từ 'does'.",
+                    step3: "Tại sao đúng: Đảm bảo trật tự đảo ngữ câu hỏi và chia đúng trợ động từ ngôi số ít.",
+                    step4: "Tại sao sai: Dùng sai trợ động từ 'do' hoặc dùng sai từ hỏi 'How many'."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "10. Đặt câu hỏi đúng dựa trên gợi ý: people / there / your family?",
+                options: [
+                    { text: "How many people are there in your family?", isCorrect: true },
+                    { text: "How much people are there in your family?", isCorrect: false },
+                    { text: "How many people there are in your family?", isCorrect: false },
+                    { text: "How many people is there in your family?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'people' (người) là dạng danh từ số nhiều đặc biệt vô cùng phổ biến.",
+                    step2: "Cấu trúc: Câu hỏi số lượng thành viên trong gia đình luôn dùng cụm cố định 'How many people are there in your family?'.",
+                    step3: "Tại sao đúng: Danh từ số nhiều đi với 'How many' và tobe số nhiều 'are there'.",
+                    step4: "Tại sao sai: Dùng 'How much' hoặc dùng động từ tobe số ít 'is' là sai ngữ pháp."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "11. Đặt câu hỏi đúng dựa trên gợi ý: orange juice / she / drink every day",
+                options: [
+                    { text: "How many orange juice does she drink every day?", isCorrect: false },
+                    { text: "How much orange juice does she drink every day?", isCorrect: true },
+                    { text: "How much orange juice she drinks every day?", isCorrect: false },
+                    { text: "How much orange juice do she drink every day?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích danh từ: 'orange juice' (nước cam) là danh từ không đếm được.",
+                    step2: "Cấu trúc: Đi với từ hỏi lượng 'How much'. Chủ ngữ số ít 'she' yêu cầu mượn trợ động từ 'does'.",
+                    step3: "Tại sao đúng: Cấu trúc ngữ pháp chuẩn xác cho câu hỏi thói quen hiện tại đơn.",
+                    step4: "Tại sao sai: Dùng sai trợ động từ hoặc quên không đảo ngữ trợ động từ lên trước."
+                }
+            },
+            {
+                exercise: "Exercise 18: Make questions with how much or how many and the hints",
+                question: "12. Đặt câu hỏi đúng dựa trên gợi ý: films / you / watch / last month.",
+                options: [
+                    { text: "How many films did you watch last month?", isCorrect: true },
+                    { text: "How much films did you watch last month?", isCorrect: false },
+                    { text: "How many films you watched last month?", isCorrect: false },
+                    { text: "How many films do you watch last month?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích trạng ngữ: 'last month' (tháng trước) chỉ dấu hiệu nhận biết của thì quá khứ đơn.",
+                    step2: "Cấu trúc câu hỏi quá khứ đơn: 'How many + N số nhiều + did + S + V nguyên mẫu?'.",
+                    step3: "Tại sao đúng: Sử dụng đúng trợ động từ quá khứ 'did' và danh từ đếm được số nhiều 'films'.",
+                    step4: "Tại sao sai: Dùng trợ động từ thì hiện tại 'do' cho ngữ cảnh quá khứ là sai."
+                }
+            },
+
+            // EXERCISE 19
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "1. Chọn câu trả lời hoàn chỉnh: How many books are there on the shelf? (lots of)",
+                options: [
+                    { text: "There are lot of books on the shelf.", isCorrect: false },
+                    { text: "There is lots of books on the shelf.", isCorrect: false },
+                    { text: "There are lots of books on the shelf.", isCorrect: true },
+                    { text: "They are lots of books on the shelf.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Có bao nhiêu cuốn sách trên giá? -> Có rất nhiều sách trên giá.",
+                    step2: "Phân tích cụm từ: Cụm từ chỉ lượng lớn gồm 'lots of' hoặc 'a lot of'. 'books' là số nhiều nên đi với 'There are'.",
+                    step3: "Tại sao đúng: Đảm bảo sự tương hợp giữa 'There are' và danh từ số nhiều số lượng lớn.",
+                    step4: "Tại sao sai: Phương án viết thiếu chữ 's' tạo thành cụm 'lot of' sai quy tắc hoặc dùng sai tobe 'is'."
+                }
+            },
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "2. Chọn câu trả lời hoàn chỉnh: How many days did you spend in Nha Trang? (three)",
+                options: [
+                    { text: "I spend three days in Nha Trang.", isCorrect: false },
+                    { text: "I spent three days in Nha Trang.", isCorrect: true },
+                    { text: "I have spent three days in Nha Trang yesterday.", isCorrect: false },
+                    { text: "I was spend three days in Nha Trang.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Bạn đã dành bao nhiêu ngày ở Nha Trang? -> Tôi đã dành 3 ngày ở Nha Trang.",
+                    step2: "Phân tích thì: Câu hỏi dùng trợ động từ 'did' quá khứ, câu trả lời cần chia động từ chính 'spend' thành dạng cột 2 bất quy tắc.",
+                    step3: "Tại sao đúng: Quá khứ của 'spend' là 'spent'. Câu trả lời chia chính xác thì.",
+                    step4: "Tại sao sai: Giữ nguyên động từ dạng hiện tại 'spend' là sai lỗi cơ bản."
+                }
+            },
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "3. Chọn câu trả lời hoàn chỉnh: How much beef do you have? (a kilo)",
+                options: [
+                    { text: "I have a kilo of beef.", isCorrect: true },
+                    { text: "I have a kilo beef.", isCorrect: false },
+                    { text: "I have any kilo of beef.", isCorrect: false },
+                    { text: "There is a kilo of beef I have.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Bạn có bao nhiêu thịt bò? -> Tôi có một cân thịt bò.",
+                    step2: "Phân tích cấu trúc đơn vị đo lường: Cấu trúc đếm thực phẩm không đếm được: 'số lượng + đơn vị + of + danh từ không đếm được'.",
+                    step3: "Tại sao đúng: Sử dụng đầy đủ cụm từ đo lường 'a kilo of beef'.",
+                    step4: "Tại sao sai: Thiếu giới từ 'of' làm cụm danh từ bị rời rạc sai ngữ pháp."
+                }
+            },
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "4. Chọn câu trả lời hoàn chỉnh: How many tomatoes are there in the fridge? (five)",
+                options: [
+                    { text: "There is five tomatoes in the fridge.", isCorrect: false },
+                    { text: "There are five tomatoes in the fridge.", isCorrect: true },
+                    { text: "There are five tomato in the fridge.", isCorrect: false },
+                    { text: "It has five tomatoes in the fridge.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Có bao nhiêu quả cà chua trong tủ lạnh? -> Có 5 quả cà chua trong tủ lạnh.",
+                    step2: "Phân tích cấu trúc số nhiều: Số lượng 'five' (5) bắt buộc danh từ đi sau phải ở dạng số nhiều 'tomatoes' và tobe là 'There are'.",
+                    step3: "Tại sao đúng: Đầy đủ và chuẩn chỉnh về mặt chia danh từ số nhiều và động từ phù hợp.",
+                    step4: "Tại sao sai: Phương án khác dùng 'tomato' số ít hoặc dùng 'There is' cho số nhiều."
+                }
+            },
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "5. Chọn câu trả lời hoàn chỉnh: How much information does she have about him? (some)",
+                options: [
+                    { text: "She has some information about him.", isCorrect: true },
+                    { text: "She has some informations about him.", isCorrect: false },
+                    { text: "She have some information about him.", isCorrect: false },
+                    { text: "She does some information about him.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Cô ấy có bao nhiêu thông tin về anh ta? -> Cô ấy có một vài thông tin về anh ta.",
+                    step2: "Phân tích danh từ đặc biệt: 'information' là danh từ KHÔNG đếm được, tuyệt đối không được thêm đuôi '-s'. Chủ ngữ số ít 'She' đi với động từ 'has'.",
+                    step3: "Tại sao đúng: Chia đúng động từ 'has' theo ngôi và không thêm số nhiều vào từ thông tin.",
+                    step4: "Tại sao sai: Phương án thêm đuôi thành 'informations' là lỗi sai kinh điển."
+                }
+            },
+            {
+                exercise: "Exercise 19: Write the complete answers for the following questions, using the hints in brackets",
+                question: "6. Chọn câu trả lời hoàn chỉnh: How much time do we have to finish the project? (a lot of)",
+                options: [
+                    { text: "We have a lot of time to finish the project.", isCorrect: true },
+                    { text: "We have a lot of times to finish the project.", isCorrect: false },
+                    { text: "We has a lot of time to finish the project.", isCorrect: false },
+                    { text: "There are a lot of time to finish the project.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Chúng ta có bao nhiêu thời gian để hoàn thành dự án? -> Chúng ta có rất nhiều thời gian để hoàn thành dự án.",
+                    step2: "Phân tích danh từ: 'time' mang nghĩa thời gian là danh từ không đếm được. Chủ ngữ 'We' đi với động từ 'have'.",
+                    step3: "Tại sao đúng: Diễn đạt đúng trật tự từ và cấu trúc ngữ pháp thời gian không đếm được.",
+                    step4: "Tại sao sai: Thêm đuôi 'times' sẽ làm biến đổi ý nghĩa thành 'số lần', không còn là 'thời gian'."
+                }
+            },
+
+            // EXERCISE 20
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "1. Hoàn thiện câu: Snack / be / small / meal / you / eat / when / hungry.",
+                options: [
+                    { text: "A snack is a small meal that you eat when you are hungry.", isCorrect: true },
+                    { text: "Snack is small meal you eat when hungry.", isCorrect: false },
+                    { text: "A snack is small meal you eat when you hungry.", isCorrect: false },
+                    { text: "A snack are small meals that you eat when hungry.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Món ăn nhẹ là một bữa ăn nhỏ mà bạn ăn khi bạn cảm thấy đói bụng.",
+                    step2: "Cấu trúc bổ sung: Thêm các mạo từ định lượng 'A', động từ tobe 'is', đại từ quan hệ nối mệnh đề 'that' và cấu trúc tính từ 'are hungry'.",
+                    step3: "Tại sao đúng: Câu hoàn chỉnh đầy đủ cấu trúc ngữ pháp định nghĩa danh từ số ít.",
+                    step4: "Tại sao sai: Viết thiếu các mạo từ và thiếu động từ tobe trước tính từ 'hungry'."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "2. Hoàn thiện câu: How much / water / should / I / pour / pot?",
+                options: [
+                    { text: "How much water should I pour pot?", isCorrect: false },
+                    { text: "How much water should I pour into the pot?", isCorrect: true },
+                    { text: "How many water should I pour into the pot?", isCorrect: false },
+                    { text: "How much water I should pour into the pot?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Tôi nên đổ bao nhiêu nước vào trong nồi?",
+                    step2: "Phân tích cấu trúc: Động từ 'pour' (rót/đổ) cần giới từ hướng vào trong là 'into' đi với một vật cụ thể xác định 'the pot'.",
+                    step3: "Tại sao đúng: Sử dụng chuẩn giới từ 'into the' và đặt động từ khuyết thiếu 'should' trước chủ ngữ cho câu hỏi.",
+                    step4: "Tại sao sai: Thiếu giới từ chỉ hành động đổ vào đâu hoặc đặt sai vị trí trợ động từ khuyết thiếu."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "3. Hoàn thiện câu: I / be / afraid / there / not / sugar / left / refrigerator.",
+                options: [
+                    { text: "I am afraid there is not any sugar left in the refrigerator.", isCorrect: true },
+                    { text: "I am afraid there are not any sugar left in the refrigerator.", isCorrect: false },
+                    { text: "I am afraid there is no any sugar left in the refrigerator.", isCorrect: false },
+                    { text: "I be afraid there is not any sugar left in the refrigerator.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Mình e rằng không còn một chút đường nào ở trong tủ lạnh cả.",
+                    step2: "Cấu trúc câu phủ định lượng: Cụm từ chỉ lượng trong câu phủ định đi với danh từ không đếm được là 'not any + N'. Trạng từ nơi chốn 'in the refrigerator'.",
+                    step3: "Tại sao đúng: Chia đúng tobe 'am' theo chủ ngữ I, và dùng 'there is' cho danh từ không đếm được 'sugar'.",
+                    step4: "Tại sao sai: Dùng sai động từ tobe số nhiều 'there are' cho lượng đường."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "4. Hoàn thiện câu: main / ingredient / use / Vietnamese food / be / rice / fish sauce / vegetables.",
+                options: [
+                    { text: "The main ingredients used in Vietnamese food are rice, fish sauce, and vegetables.", isCorrect: true },
+                    { text: "The main ingredient used in Vietnamese food are rice, fish sauce, vegetables.", isCorrect: false },
+                    { text: "Main ingredients use in Vietnamese food is rice, fish sauce, and vegetables.", isCorrect: false },
+                    { text: "The main ingredients used for Vietnamese food is rice, fish sauce, and vegetables.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Các nguyên liệu chính được sử dụng trong món ăn Việt Nam là gạo, nước mắm và các loại rau.",
+                    step2: "Phân tích cấu trúc phân từ: Sử dụng thể bị động rút gọn 'ingredients used in' (nguyên liệu được dùng). Danh sách liệt kê 3 thứ nên chủ ngữ là số nhiều đi với 'are'.",
+                    step3: "Tại sao đúng: Hòa hợp chính xác giữa chủ ngữ số nhiều 'The main ingredients' và hệ từ 'are'.",
+                    step4: "Tại sao sai: Dùng sai hệ từ số ít 'is' khi liệt kê nhiều nguyên liệu."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "5. Hoàn thiện câu: Many / main / dish / and / snacks / Vietnam / be / made / from / rice.",
+                options: [
+                    { text: "Many main dish and snacks in Vietnam are made from rice.", isCorrect: false },
+                    { text: "Many main dishes and snacks in Vietnam are made from rice.", isCorrect: true },
+                    { text: "Many main dishes and snacks in Vietnam is made from rice.", isCorrect: false },
+                    { text: "Many main dishes and snacks of Vietnam are made by rice.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Nhiều món ăn chính và đồ ăn nhẹ ở Việt Nam được làm từ gạo/lúa gạo.",
+                    step2: "Cấu trúc bị động nguyên liệu: 'be made from + nguyên liệu gốc bị biến đổi tính chất'. Từ chỉ lượng số nhiều 'Many' bắt buộc danh từ 'dish' chuyển thành số nhiều 'dishes'.",
+                    step3: "Tại sao đúng: Chuyển đổi đúng danh từ số nhiều và dùng đúng cấu trúc bị động chỉ nguồn gốc vật liệu 'made from'.",
+                    step4: "Tại sao sai: Quên chưa thêm số nhiều cho từ món ăn hoặc dùng sai hệ từ 'is'."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "6. Hoàn thiện câu: Banh Chung / be / Vietnamese / traditional / dish / that / must / part / Tet meals.",
+                options: [
+                    { text: "Banh Chung is a Vietnamese traditional dish that must be a part of Tet meals.", isCorrect: true },
+                    { text: "Banh Chung is Vietnamese traditional dish that must part of Tet meals.", isCorrect: false },
+                    { text: "Banh Chung is a traditional Vietnamese dish that must part in Tet meals.", isCorrect: false },
+                    { text: "Banh Chung are a Vietnamese traditional dish that must be a part of Tet meals.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Bánh Chưng là một món ăn truyền thống của Việt Nam bắt buộc phải là một phần của các bữa ăn ngày Tết.",
+                    step2: "Phân tích ngữ pháp: Sau động từ khuyết thiếu 'must' bắt buộc phải có động từ nguyên mẫu không 'to', ở đây ta thêm động từ 'be' tạo thành cụm 'must be a part of'.",
+                    step3: "Tại sao đúng: Điền đầy đủ mạo từ và chia đúng dạng nguyên thể sau từ khuyết thiếu.",
+                    step4: "Tại sao sai: Thiếu động từ nguyên thể 'be' khiến mệnh đề sau từ 'that' bị lỗi cấu trúc."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "7. Hoàn thiện câu: Can / you / tell / me / how / cook / beef / noodle?",
+                options: [
+                    { text: "Can you tell me how to cook beef noodles?", isCorrect: true },
+                    { text: "Can you tell me how cook beef noodles?", isCorrect: false },
+                    { text: "Can you tell me how to cooking beef noodles?", isCorrect: false },
+                    { text: "Could you tell me how you cook beef noodle?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Bạn có thể chỉ cho mình cách nấu món bún/phở bò được không?",
+                    step2: "Cấu trúc từ nghi vấn chỉ cách thức hành động: 'how + to + Động từ nguyên mẫu' (làm thế nào để thực hiện việc gì).",
+                    step3: "Tại sao đúng: Áp dụng chuẩn công thức 'how to cook' đi kèm danh từ số nhiều thông dụng 'beef noodles'.",
+                    step4: "Tại sao sai: Viết trực tiếp 'how cook' mà thiếu giới từ 'to' là lỗi sai cấu trúc mệnh đề."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "8. Hoàn thiện câu: What / your / favourite / dish / breakfast?",
+                options: [
+                    { text: "What is your favourite dish for breakfast?", isCorrect: true },
+                    { text: "What your favourite dish is for breakfast?", isCorrect: false },
+                    { text: "What is your favourite dish at breakfast?", isCorrect: false },
+                    { text: "What is your favourite dishes for breakfast?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Món ăn yêu thích nhất của bạn dành cho bữa sáng là gì?",
+                    step2: "Phân tích giới từ mục đích bữa ăn: Sử dụng cấu trúc giới từ 'for + tên bữa ăn' (for breakfast / for lunch / for dinner).",
+                    step3: "Tại sao đúng: Sử dụng đúng động từ tobe số ít 'is' đứng ngay sau từ để hỏi 'What' và dùng đúng giới từ 'for'.",
+                    step4: "Tại sao sai: Đặt sai vị trí của động từ tobe ra sau danh từ trong câu hỏi thông tin."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "9. Hoàn thiện câu: Do / you / want / try / chicken soup / I / cook?",
+                options: [
+                    { text: "Do you want try the chicken soup that I cooked?", isCorrect: false },
+                    { text: "Do you want to try the chicken soup that I cooked?", isCorrect: true },
+                    { text: "Do you want to try chicken soup I cook?", isCorrect: false },
+                    { text: "Do you want to try the chicken soup I was cook?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Bạn có muốn ăn thử món súp gà mà chính tay mình đã nấu không?",
+                    step2: "Cấu trúc động từ đi kèm: 'want + to + V'. Món súp gà đã được xác định cụ thể bởi mệnh đề quan hệ phía sau nên thêm mạo từ 'the'. Hành động nấu đã xảy ra trong quá khứ chia 'cooked'.",
+                    step3: "Tại sao đúng: Đảm bảo trọn vẹn sự kết hợp của cụm động từ chỉ mong muốn và chia đúng thì mệnh đề phụ xác định.",
+                    step4: "Tại sao sai: Thiếu từ 'to' sau động từ 'want' tạo thành lỗi hai động từ chính đi liền nhau."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "10. Hoàn thiện câu: There / not / something / left / dinner / so / I / have to / eat / restaurant.",
+                options: [
+                    { text: "There isn't anything left for dinner, so I have to eat at a restaurant.", isCorrect: true },
+                    { text: "There isn't something left for dinner, so I have to eat at restaurant.", isCorrect: false },
+                    { text: "There isn't anything left for dinner, so I have to eat a restaurant.", isCorrect: false },
+                    { text: "There is nothing left for dinner, so I must to eat at a restaurant.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Không còn bất cứ thứ gì cho bữa tối cả, vì thế mình phải ra ăn ở tiệm ăn.",
+                    step2: "Cấu trúc đại từ bất định câu phủ định: Câu phủ định 'not' yêu cầu biến đổi đại từ 'something' thành 'anything'. Trạng ngữ địa điểm cụ thể 'at a restaurant'.",
+                    step3: "Tại sao đúng: Biến đổi từ hợp lý theo thể phủ định và thêm đầy đủ giới từ, mạo từ chỉ vị trí.",
+                    step4: "Tại sao sai: Sử dụng từ 'something' trong câu có chứa trạng từ phủ định 'not' là sai quy tắc ngữ pháp."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "11. Hoàn thiện câu: Today, British people / eat out / more often / they / the past.",
+                options: [
+                    { text: "Today, British people eat out more often than they did in the past.", isCorrect: true },
+                    { text: "Today, British people eat out more often than they do in the past.", isCorrect: false },
+                    { text: "Today, British people eat out more often they did in the past.", isCorrect: false },
+                    { text: "Today, British people are eating out more often than they did in the past.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Ngày nay, người dân nước Anh đi ăn ngoài tiệm thường xuyên hơn so với việc họ đã từng làm trong quá khứ.",
+                    step2: "Cấu trúc so sánh hơn của trạng từ: 'more often + than'. Mệnh đề so sánh mốc thời gian xưa cũ cần mượn trợ động từ quá khứ 'did' thay thế cho hành động 'eat out'.",
+                    step3: "Tại sao đúng: Phối hợp hoàn hảo từ nối so sánh 'than' và trợ động từ quá khứ chỉ mốc thời gian quá khứ 'in the past'.",
+                    step4: "Tại sao sai: Phương án dùng trợ động từ hiện tại 'do' đi chung với mốc thời gian quá khứ là sai."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "12. Hoàn thiện câu: There / lot / traditional pubs / serving tasty meals / very good prices",
+                options: [
+                    { text: "There are a lot of traditional pubs serving tasty meals at very good prices.", isCorrect: true },
+                    { text: "There is a lot of traditional pubs serving tasty meals at very good prices.", isCorrect: false },
+                    { text: "There are lot of traditional pubs serving tasty meals with very good prices.", isCorrect: false },
+                    { text: "There are a lot of traditional pubs serve tasty meals at very good prices.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Có rất nhiều quán rượu truyền thống phục vụ những bữa ăn ngon miệng với giá cả rất tốt.",
+                    step2: "Cấu trúc giá cả: Đi kèm cụm giới từ cố định chỉ mức giá 'at + mức độ + prices'. Chủ ngữ số nhiều 'pubs' dùng 'There are a lot of'.",
+                    step3: "Tại sao đúng: Áp dụng đúng cụm từ đo lường số lượng và đi kèm giới từ chỉ chi phí chuẩn mực.",
+                    step4: "Tại sao sai: Dùng sai động từ hệ số ít 'There is' hoặc viết thiếu chữ 'of' trong cụm chỉ lượng."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "13. Hoàn thiện câu: Some people / no time / prepare / meals / their own.",
+                options: [
+                    { text: "Some people have no time to prepare their own meals.", isCorrect: true },
+                    { text: "Some people has no time to prepare their own meals.", isCorrect: false },
+                    { text: "Some people have no time preparing their own meals.", isCorrect: false },
+                    { text: "Some people have no time to prepare meals on their own.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Một số người không có thời gian để tự mình chuẩn bị các bữa ăn riêng của họ.",
+                    step2: "Cấu trúc chỉ thời gian hành động: 'have no time + to + Động từ nguyên mẫu' (không có thời gian để làm gì).",
+                    step3: "Tại sao đúng: Động từ 'have' chia đúng theo chủ ngữ số nhiều 'Some people' kết hợp bổ trợ 'to prepare'.",
+                    step4: "Tại sao sai: Chủ ngữ số nhiều nhưng dùng động từ số ít 'has' là sai ngữ pháp nghiêm trọng."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "14. Hoàn thiện câu: They / go / fast food restaurants / have some snacks / such / hamburgers / sandwiches.",
+                options: [
+                    { text: "They go to fast food restaurants to have some snacks such as hamburgers or sandwiches.", isCorrect: true },
+                    { text: "They go to fast food restaurants have some snacks such as hamburgers or sandwiches.", isCorrect: false },
+                    { text: "They go fast food restaurants to have some snacks such as hamburgers or sandwiches.", isCorrect: false },
+                    { text: "They go to fast food restaurants to have some snacks like as hamburgers or sandwiches.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Họ đến các cửa hàng đồ ăn nhanh để thưởng thức một vài món ăn nhẹ chẳng hạn như bánh mì kẹp thịt hoặc bánh mì kẹp gối.",
+                    step2: "Cấu trúc chỉ mục đích hành động và liệt kê: 'go to + địa điểm + to + V (để làm gì)'. Cụm từ dùng liệt kê ví dụ tiêu biểu là cụm từ cố định 'such as'.",
+                    step3: "Tại sao đúng: Đầy đủ các giới từ chỉ hướng chuyển động, mục đích hành động và cụm từ liệt kê chuẩn xác.",
+                    step4: "Tại sao sai: Viết sai cấu trúc ví dụ thành 'like as' hoặc thiếu giới từ 'to' chỉ mục đích."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "15. Hoàn thiện câu: Many British people / like / try / some traditional dishes / different parts / the world,",
+                options: [
+                    { text: "Many British people like to try some traditional dishes from different parts of the world.", isCorrect: true },
+                    { text: "Many British people like try some traditional dishes from different parts of the world.", isCorrect: false },
+                    { text: "Many British people like to try some traditional dishes in different parts of the world.", isCorrect: false },
+                    { text: "Many British people likes to try some traditional dishes from different parts of the world.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Nhiều người Anh thích nếm thử một vài món ăn truyền thống đến từ các khu vực khác nhau trên khắp thế giới.",
+                    step2: "Cấu trúc bổ trợ: Động từ chỉ sở thích 'like + to + V nguyên mẫu' hoặc 'like + V-ing'. Nguồn gốc xuất xứ từ đâu dùng giới từ 'from'.",
+                    step3: "Tại sao đúng: Câu phối hợp đúng cấu trúc 'like to try' cùng giới từ chỉ xuất xứ nguồn gốc 'from'.",
+                    step4: "Tại sao sai: Chủ ngữ số nhiều 'Many British people' nhưng lại thêm đuôi s thành 'likes' là sai chia động từ."
+                }
+            },
+            {
+                exercise: "Exercise 20: Write in the complete sentences using the given words/ phrases",
+                question: "16. Hoàn thiện câu: That's why / international restaurants / popular / Britain.",
+                options: [
+                    { text: "That's why international restaurants are popular in Britain.", isCorrect: true },
+                    { text: "That's why international restaurants is popular in Britain.", isCorrect: false },
+                    { text: "That's why international restaurants are popular on Britain.", isCorrect: false },
+                    { text: "That's why international restaurants popular in Britain.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa: Đó là lý do tại sao các nhà hàng quốc tế lại cực kỳ phổ biến ở quốc gia Anh.",
+                    step2: "Phân tích ngữ pháp: Chủ ngữ 'international restaurants' là số nhiều cần bổ sung động từ hệ tobe số nhiều 'are'. Giới từ đi với quốc gia là 'in'.",
+                    step3: "Tại sao đúng: Đầy đủ cấu trúc câu bao gồm hệ từ liên kết số nhiều và giới từ không gian rộng lớn chuẩn xác.",
+                    step4: "Tại sao sai: Thiếu động từ hệ tobe 'are' trong mệnh đề tính từ khiến câu bị vô nghĩa."
+                }
+            },
+
+            // EXERCISE 21
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "1. Câu gốc: There is beef and chicken in the menu.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. The menu is full of food.", isCorrect: false },
+                    { text: "B. The menu has beef and chicken.", isCorrect: true },
+                    { text: "C. Beef and chicken are outside the menu.", isCorrect: false },
+                    { text: "D. The menu is about beef and chicken only.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Có thịt bò và thịt gà nằm ở trong thực đơn.",
+                    step2: "Phân tích cấu trúc chuyển đổi: Chuyển đổi qua lại giữa cấu trúc chỉ sự tồn tại 'There is/are' và hành động sở hữu 'S + have/has'.",
+                    step3: "Tại sao chọn B? Chủ ngữ 'The menu' số ít đi với động từ 'has' mang ý nghĩa trọn vẹn tương đồng với câu gốc.",
+                    step4: "Tại sao các câu còn lại sai? Câu A chung chung, câu C nói thịt nằm ngoài thực đơn, câu D khẳng định thực đơn CHỈ có hai món đó là sai tính chất."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "2. Câu gốc: I like salad best.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. Salad is the worst food for me.", isCorrect: false },
+                    { text: "B. Salad is something I don't mind eating.", isCorrect: false },
+                    { text: "C. Salad is my favorite food.", isCorrect: true },
+                    { text: "D. I prefer other dishes to salad.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Mình thích món rau trộn (salad) nhất.",
+                    step2: "Phân tích cấu trúc chuyển đổi: Thích cái gì đó nhất 'like something best' tương đồng với cụm từ sở thích định danh 'something is my favorite food'.",
+                    step3: "Tại sao chọn C? Từ 'favorite' có nghĩa là yêu thích nhất, phản ánh trọn vẹn nghĩa gốc.",
+                    step4: "Tại sao các câu còn lại sai? Câu A bảo tệ nhất, câu B bảo ăn cũng được, câu D bảo thích món khác hơn salad đều sai lệch nghĩa."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "3. Câu gốc: The market does not have any carrots.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. There are some carrots at the market.", isCorrect: false },
+                    { text: "B. The market has many carrots.", isCorrect: false },
+                    { text: "C. The market has a few carrots.", isCorrect: false },
+                    { text: "D. There aren't any carrots at the market.", isCorrect: true }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Chợ không có một củ cà rốt nào cả.",
+                    step2: "Phân tích cấu trúc: Câu phủ định lượng 'not have any' chuyển sang dạng phủ định tồn tại 'There are not any + N số nhiều'.",
+                    step3: "Tại sao chọn D? Cấu trúc 'There aren't any' diễn tả chính xác trạng thái không tồn tại bất cứ vật gì tại địa điểm đó.",
+                    step4: "Tại sao các câu còn lại sai? Các câu A, B, C đều khẳng định có cà rốt, đi ngược lại nghĩa phủ định hoàn toàn của câu gốc."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "4. Câu gốc: How much is a bowl of noodles? \nChọn câu hỏi đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. How many noodles are in the bowl?", isCorrect: false },
+                    { text: "B. How much does the bowl weigh?", isCorrect: false },
+                    { text: "C. How many people can eat a bowl of noodles?", isCorrect: false },
+                    { text: "D. How much does a bowl of noodles cost?", isCorrect: true }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Một tô mì có giá bao nhiêu tiền vậy?",
+                    step2: "Phân tích cấu trúc hỏi giá tiền: Có hai cách hỏi giá tiền kinh điển tương đương nhau: 'How much is + S?' = 'How much does + S + cost?'.",
+                    step3: "Tại sao chọn D? Sử dụng động từ hành động chỉ chi phí trị giá 'cost' đi kèm trợ động từ 'does' cho chủ ngữ số ít hoàn toàn chuẩn chỉnh.",
+                    step4: "Tại sao các câu còn lại sai? Câu A hỏi số lượng sợi mì, câu B hỏi cân nặng của cái bát, câu C hỏi số người ăn được."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "5. Câu gốc: How many kilos of rice would you like?\nChọn câu hỏi đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. How much rice are you selling?", isCorrect: false },
+                    { text: "B. How many people want rice?", isCorrect: false },
+                    { text: "C. How many kilos of rice do you want?", isCorrect: true },
+                    { text: "D. How much money do you need for the rice?", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Bạn mong muốn mua bao nhiêu cân gạo ạ?",
+                    step2: "Phân tích cụm từ lịch sự: Cấu trúc trang trọng 'would like' tương đồng với động từ diễn đạt mong muốn thông thường 'want' trong giao tiếp.",
+                    step3: "Tại sao chọn C? Sử dụng cấu trúc hỏi lượng đếm được 'How many kilos' kết hợp động từ nguyên thể chỉ mong muốn 'want'.",
+                    step4: "Tại sao các câu còn lại sai? Câu A hỏi về việc bán, câu B hỏi về số lượng người, câu D hỏi về giá tiền cần dùng."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "6. Câu gốc: There are some bananas on the table.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. The table has many bananas.", isCorrect: false },
+                    { text: "B. The table is made of bananas.", isCorrect: false },
+                    { text: "C. The table has some bananas.", isCorrect: true },
+                    { text: "D. There are no bananas on the table.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Có một vài quả chuối ở trên mặt bàn.",
+                    step2: "Phân tích cấu trúc chuyển đổi: Cấu trúc tồn tại vật thể 'There are some + N số nhiều + cụm giới từ nơi chốn' đổi thành 'N nơi chốn + has some + N số nhiều'.",
+                    step3: "Tại sao chọn C? Chủ ngữ 'The table' số ít đi kèm hành động sở hữu 'has' giữ nguyên lượng từ 'some'.",
+                    step4: "Tại sao các câu còn lại sai? Câu A phóng đại thành nhiều quả chuối, câu B bảo cái bàn làm từ chuối, câu D bảo không có quả nào."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "7. Câu gốc: There is some milk in the bottle.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. The bottle is empty of milk.", isCorrect: false },
+                    { text: "B. The bottle is broken because of milk.", isCorrect: false },
+                    { text: "C. Some milk is in the bottle.", isCorrect: true },
+                    { text: "D. There is a little milk left.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Có một ít sữa ở bên trong chai.",
+                    step2: "Phân tích cấu trúc đảo ngữ cơ bản: Đảo vị trí cụm danh từ 'Some milk' lên làm chủ ngữ trực tiếp của câu đi kèm trạng ngữ.",
+                    step3: "Tại sao chọn C? Câu diễn đạt trực diện chủ từ thực hiện hành động trạng thái ở trong chai, bảo toàn nguyên vẹn ngữ nghĩa gốc.",
+                    step4: "Tại sao các câu còn lại sai? Câu A bảo chai rỗng tuếch, câu B bảo chai bị vỡ, câu D nói còn sót lại một ít không sát nghĩa bằng."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "8. Câu gốc: Beef noodle soup is my favorite food.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. I don't like beef noodle soup.", isCorrect: false },
+                    { text: "B. My favorite food is rice.", isCorrect: false },
+                    { text: "C. My favorite food is beef noodle soup.", isCorrect: true },
+                    { text: "D. I eat beef noodle soup every day.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Phở bò là món ăn yêu thích nhất của mình.",
+                    step2: "Phân tích trật tự câu: Đảo vị trí của chủ ngữ danh từ cụ thể và cụm danh từ sở hữu qua lại quanh động từ liên kết tobe 'A is B' thành 'B is A'.",
+                    step3: "Tại sao chọn C? Chỉ thay đổi trật tự đứng trước sau của thành phần câu, ý nghĩa và thông tin hoàn toàn đồng nhất.",
+                    step4: "Tại sao các câu còn lại sai? Các câu khác đổi nghĩa thành ghét ăn, đổi món thành cơm hoặc nhấn mạnh tần suất ăn mỗi ngày."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "9. Câu gốc: I like drinking coffee.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. I hate coffee.", isCorrect: false },
+                    { text: "B. My favorite food is coffee.", isCorrect: false },
+                    { text: "C. I don't like to drink anything.", isCorrect: false },
+                    { text: "D. Coffee is my favorite drink.", isCorrect: true }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Mình thích uống cà phê.",
+                    step2: "Phân tích từ loại: Hành động thích uống một chất lỏng 'like drinking + thức uống' tương đương bản chất 'thức uống + is my favorite drink' (đồ uống yêu thích nhất).",
+                    step3: "Tại sao chọn D? 'drink' đóng vai trò là danh từ chỉ thức uống, khớp hoàn hảo với thói quen uống cà phê.",
+                    step4: "Tại sao các câu còn lại sai? Câu A bảo ghét, câu B dùng từ món ăn 'food' cho chất lỏng là sai bản chất danh từ."
+                }
+            },
+            {
+                exercise: "Exercise 21: Rewrite the sentences without changing the meaning",
+                question: "10. Câu gốc: I eat chicken noodle soup in the morning.\nChọn câu đồng nghĩa nghĩa nhất:",
+                options: [
+                    { text: "A. I avoid chicken noodle soup in the morning.", isCorrect: false },
+                    { text: "B. I never have breakfast.", isCorrect: false },
+                    { text: "C. I have chicken noodle soup in the morning.", isCorrect: true },
+                    { text: "D. I make chicken noodle soup every morning.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch câu gốc: Mình ăn món bún/phở gà vào buổi sáng.",
+                    step2: "Phân tích từ đồng nghĩa: Trong văn phong ăn uống tiếng Anh, động từ hành động tiêu thụ thực phẩm 'eat' đồng nghĩa và có thể thay thế bằng động từ 'have'.",
+                    step3: "Tại sao chọn C? Sử dụng 'have' thay thế hoàn toàn tự nhiên cho 'eat' trong ngữ cảnh bữa ăn sáng.",
+                    step4: "Tại sao các câu còn lại sai? Câu A bảo né tránh, câu B bảo không bao giờ ăn sáng, câu D bảo tự tay làm món ăn mỗi sáng."
+                }
+            },
+
+            // EXERCISE 22
+            {
+                exercise: "Exercise 22: Choose (A, B, C, or D) to indicate the correct arrangement of the sentences to make a meaningful paragraph/letter",
+                question: "1. Sắp xếp các câu sau thành bức thư hoàn chỉnh:\nDear Tom,\na. Also, remember to eat healthy snacks, not too much candy!\nb. I want to talk about healthy food. It's very important for us!\nc. Try to drink more water and less sugary soda.\nd. They give us energy and keep us strong.\ne. We need to eat lots of fruit and vegetables every day, like apples and carrots.\nSee you soon,\nMia",
+                options: [
+                    { text: "A. b-d-e-c-a", isCorrect: false },
+                    { text: "B. e-d-b-a-c", isCorrect: false },
+                    { text: "C. b-e-d-c-a", isCorrect: true },
+                    { text: "D. e-b-c-a-d", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa ý chính: Bức thư nói về tầm quan trọng của thực phẩm lành mạnh và các lời khuyên ăn uống.",
+                    step2: "Phân tích tính liên kết câu thoại:\n• (b) Nêu chủ đề bức thư (healthy food).\n• (e) Đưa ra nhóm thực phẩm đầu tiên cần ăn (fruit and vegetables).\n• (d) Giải thích tác dụng của nhóm thực phẩm đó ('They' thay thế cho fruit and vegetables).\n• (c) Đưa ra lời khuyên về đồ uống (water vs soda).\n• (a) Thêm lời khuyên cuối cùng về đồ ăn vặt ('Also, remember...').",
+                    step3: "Tại sao chọn C? Trình tự b-e-d-c-a sắp xếp theo đúng dòng tư duy logic: Mở đầu -> Đưa dẫn chứng -> Giải thích -> Mở rộng -> Kết luận bổ sung.",
+                    step4: "Tại sao các câu còn lại sai? Đảo đại từ 'They' lên trước khi gọi tên danh từ cụ thể khiến câu bị mất liên kết đại từ."
+                }
+            },
+            {
+                exercise: "Exercise 22: Choose (A, B, C, or D) to indicate the correct arrangement of the sentences to make a meaningful paragraph/letter",
+                question: "2. Sắp xếp các câu sau thành một đoạn văn logic:\na. They have a lot of sugar, which is bad for our teeth and can make us gain weight easily.\nb. Fizzy drinks, like soda, taste sweet, but I think they are not a good choice for our health.\nc. Also, they do not help your body as much as water or natural juice does.\nd. For a healthier life, we should choose water instead of fizzy drinks most of the time.\ne. I believe people should stop drinking them every day.",
+                options: [
+                    { text: "A. a-c-e-b-d", isCorrect: false },
+                    { text: "B. b-e-a-c-d", isCorrect: true },
+                    { text: "C. e-a-c-d-b", isCorrect: false },
+                    { text: "D. b-a-e-d-c", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Dịch nghĩa ý chính: Đoạn văn phê phán tác hại của đồ uống có ga và khuyên dùng nước lọc.",
+                    step2: "Phân tích mạch lập luận:\n• (b) Giới thiệu đối tượng chính của đoạn văn (Fizzy drinks).\n• (e) Nêu quan điểm cá nhân trực tiếp (stop drinking them every day).\n• (a) Đưa ra nguyên nhân tác hại cốt lõi (have a lot of sugar).\n• (c) Bổ sung thêm tác hại phụ ('Also, they do not help...').\n• (d) Câu chốt giải pháp hành động tốt hơn (choose water instead).",
+                    step3: "Tại sao chọn B? Trình tự b-e-a-c-d đảm bảo các câu nói về tác hại được gom nhóm đứng cạnh nhau trước khi đưa ra câu kết luận giải pháp cuối cùng.",
+                    step4: "Tại sao các câu còn lại sai? Đặt câu giải pháp (d) xen giữa các câu phân tích tác hại làm đứt gãy mạch lập luận."
+                }
+            },
+
+            // EXERCISE 23
+            {
+                exercise: "Exercise 23: Choose (A, B, C, or D) to indicate the correct answer to each of the following questions.",
+                question: "1. Part 1: Sắp xếp các câu (a-c) để điền vào chỗ trống trong đoạn văn sau:\n\"Vietnamese eating habits are very special and often quite healthy. I believe that enjoying meals with family is the most important thing. __________. This style of eating, with its focus on fresh ingredients and family time, is a wonderful tradition that helps people stay healthy and happy.\"\na. This is why we use chopsticks to eat from shared bowls, which makes the meal feel very friendly and communal.\nb. Vietnamese people usually have rice for breakfast, lunch, and dinner, along with many fresh vegetables and fish.\nc. Also, we do not eat a lot of red meat or sugary desserts.",
+                options: [
+                    { text: "A. b - c – a", isCorrect: true },
+                    { text: "B. b - a – c", isCorrect: false },
+                    { text: "C. a - b – c", isCorrect: false },
+                    { text: "D. c - b - a", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích câu liên sau khoảng trống: 'This style of eating, with its focus on fresh ingredients and family time...'. Do đó, các câu điền vào trước phải chứa nội dung về 'fresh ingredients' (nguyên liệu tươi) và 'family time' (thời gian gia đình).",
+                    step2: "Phân tích liên kết:\n• (b) và (c) liệt kê các nguyên liệu đồ ăn tươi lành mạnh (rice, vegetables, fish, no red meat -> fresh ingredients).\n• (a) giải thích lý do ăn chung bát, tạo không khí thân mật gia đình (friendly and communal -> family time).",
+                    step3: "Tại sao chọn A? Trình tự b-c-a cung cấp thông tin tương thích hoàn hảo, làm bàn đạp ngữ nghĩa cho câu tổng kết phía sau.",
+                    step4: "Tại sao các câu còn lại sai? Đặt câu (a) lên trước sẽ làm ngắt quãng sự liên kết thông tin nguyên liệu món ăn giữa câu b và c."
+                }
+            },
+            {
+                exercise: "Exercise 23: Choose (A, B, C, or D) to indicate the correct answer to each of the following questions.",
+                question: "1. Part 2: Chọn câu KẾT THÚC (END) đoạn văn trên một cách phù hợp nhất:",
+                options: [
+                    { text: "A. Eating with family is a common practice in many other Asian countries as well.", isCorrect: false },
+                    { text: "B. These communal meals make Vietnamese culture unique and worth exploring.", isCorrect: false },
+                    { text: "C. As a result, the food is often delicious and not expensive to prepare.", isCorrect: false },
+                    { text: "D. Therefore, a Vietnamese meal is always a great experience for both the body and the soul.", isCorrect: true }
+                ],
+                explanation: {
+                    step1: "Phân tích câu đứng trước: '...helps people stay healthy and happy.' (giúp con người khỏe mạnh và hạnh phúc).",
+                    step2: "Phân tích từ đồng nghĩa ẩn dụ: 'healthy' liên quan tới thể chất (the body), 'happy' liên quan tới tinh thần/tâm hồn (the soul).",
+                    step3: "Tại sao chọn D? Câu D đúc kết toàn diện giá trị của bữa ăn Việt: 'đầy trải nghiệm tuyệt vời cho cả cơ thể (body) và tâm hồn (soul)', tạo cái kết rất hay và trọn vẹn cảm xúc.",
+                    step4: "Tại sao các câu còn lại sai? Các câu khác hướng sang so sánh quốc gia khác hoặc tập trung vào giá tiền, làm giảm đi giá trị nhân văn tổng thể đoạn văn đang xây dựng."
+                }
+            },
+            {
+                exercise: "Exercise 23: Choose (A, B, C, or D) to indicate the correct answer to each of the following questions.",
+                question: "2. Part 1: Sắp xếp các câu (a-c) để điền vào chỗ trống trong đoạn văn sau:\n\"Food and drink are essential for a healthy and energetic life. I believe it's most important to choose fresh and natural ingredients every day. __________. Therefore, we should always make smart choices about what we eat and drink to feel our best.\"\na. Sugary snacks and sodas taste good, but they don't help us stay strong.\nb. Healthy foods, like fruits and water, give our bodies the power to work and play.\nc. However, some foods, while tempting, don't provide the strength we need.",
+                options: [
+                    { text: "A. b - a – c", isCorrect: false },
+                    { text: "B. b - c – a", isCorrect: true },
+                    { text: "C. a - c – b", isCorrect: false },
+                    { text: "D. c - b - a", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích câu trước khoảng trống: Nói về việc chọn nguyên liệu tươi sạch tự nhiên hàng ngày.",
+                    step2: "Phân tích mạch nối nối tiếp:\n• (b) Tiếp tục làm rõ tác dụng của đồ ăn tươi sạch (give our bodies the power).\n• (c) Dùng từ nối tương phản 'However' để chuyển hướng sang đồ ăn không tốt (don't provide strength).\n• (a) Chỉ đích danh ví dụ loại đồ ăn không tốt đó là gì (Sugary snacks and sodas).",
+                    step3: "Tại sao chọn B? Chuỗi b-c-a tạo nên cấu trúc lập luận đối lập song hành cực kỳ mẫu mực (Mặt tốt -> Tuy nhiên có mặt xấu -> Ví dụ mặt xấu).",
+                    step4: "Tại sao các câu còn lại sai? Đặt ví dụ (a) trước câu khái quát (c) khiến từ nối 'However' mất đi vai trò liên kết logic giữa hai mặt đối lập."
+                }
+            },
+            {
+                exercise: "Exercise 23: Choose (A, B, C, or D) to indicate the correct answer to each of the following questions.",
+                question: "2. Part 2: Chọn câu MỞ ĐẦU (START) đoạn văn trên một cách phù hợp nhất:",
+                options: [
+                    { text: "A. Having a balanced diet is important for everyone.", isCorrect: false },
+                    { text: "B. Eating a lot of candy is not good for you.", isCorrect: false },
+                    { text: "C. Our bodies need energy to move and think every day.", isCorrect: true },
+                    { text: "D. The best part of a meal is dessert.", isCorrect: false }
+                ],
+                explanation: {
+                    step1: "Phân tích câu liền sau: 'Food and drink are essential for a healthy and energetic life.' (Đồ ăn thức uống là thiết yếu cho một cuộc sống khỏe mạnh và tràn đầy năng lượng).",
+                    step2: "Mối liên hệ thông tin: Để dẫn dắt vào khái niệm 'năng lượng cuộc sống' (energetic life), câu mở đầu lý tưởng nhất nên bắt đầu từ nhu cầu năng lượng cơ bản của cơ thể.",
+                    step3: "Tại sao chọn C? 'Our bodies need energy to move and think every day' tạo ra một tiền đề hoàn hảo, giải thích lý do tại sao đồ ăn thức uống lại thiết yếu ở câu tiếp theo.",
+                    step4: "Tại sao các câu còn lại sai? Câu A chung chung, câu B quá thiên về kẹo, câu D nói về món tráng miệng lạc lõng với chủ đề phong cách sống khỏe."
+                }
+            }
+        ];
+
+        let studentScoreState = {}; 
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function playSoundEffect(isCorrect) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (isCorrect) {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); 
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(280.00, audioCtx.currentTime); 
+                osc.frequency.setValueAtTime(200.00, audioCtx.currentTime + 0.15); 
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        function initGamifiedQuiz() {
+            const wrapper = document.getElementById('quiz-wrapper');
+            wrapper.innerHTML = "";
+            let currentExerciseText = "";
+
+            masterQuizData.forEach((q, index) => {
+                if (q.exercise !== currentExerciseText) {
+                    currentExerciseText = q.exercise;
+                    const exDiv = document.createElement('div');
+                    exDiv.className = 'exercise-title';
+                    exDiv.innerText = currentExerciseText;
+                    wrapper.appendChild(exDiv);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `card-q-${index}`;
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = q.question;
+                card.appendChild(qText);
+
+                const randomizedOptions = [...q.options];
+                shuffle(randomizedOptions);
+
+                const optionsList = document.createElement('div');
+                optionsList.className = 'options-container';
+
+                randomizedOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerText = opt.text;
+                    btn.onclick = () => verifyOptionAnswer(btn, opt.isCorrect, index);
+                    optionsList.appendChild(btn);
+                });
+                card.appendChild(optionsList);
+
+                const expBox = document.createElement('div');
+                expBox.className = 'explanation-box';
+                expBox.id = `exp-box-${index}`;
+                expBox.innerHTML = `
+                    <h4>💡 Giải Thích Từ Ms Lê Hằng English:</h4>
+                    <div class="exp-step"><b>Bước 1 (Phân tích):</b> ${q.explanation.step1}</div>
+                    <div class="exp-step"><b>Bước 2 (Cấu trúc):</b><br>${q.explanation.step2.replace(/\n/g, '<br>')}</div>
+                    <div class="exp-step" style="color:var(--correct-color)"><b>Bước 3 (Tại sao đúng):</b> ${q.explanation.step3}</div>
+                    <div class="exp-step" style="color:#7F8C8D"><b>Bước 4 (Bổ sung):</b> ${q.explanation.step4}</div>
+                `;
+                card.appendChild(expBox);
+                wrapper.appendChild(card);
+            });
+        }
+
+        function verifyOptionAnswer(clickedBtn, isCorrect, qIndex) {
+            const card = document.getElementById(`card-q-${qIndex}`);
+            const siblingButtons = card.querySelectorAll('.option-btn');
+
+            siblingButtons.forEach(btn => btn.classList.add('locked'));
+
+            if (isCorrect) {
+                clickedBtn.classList.add('correct-state');
+                playSoundEffect(true);
+                runConfetti();
+                studentScoreState[qIndex] = true;
+            } else {
+                clickedBtn.classList.add('wrong-state');
+                card.classList.add('shake-effect');
+                setTimeout(() => card.classList.remove('shake-effect'), 400);
+                playSoundEffect(false);
+                studentScoreState[qIndex] = false;
+
+                siblingButtons.forEach(btn => {
+                    const correctOptionObj = masterQuizData[qIndex].options.find(o => o.isCorrect);
+                    if (btn.innerText === correctOptionObj.text) {
+                        btn.classList.add('correct-state');
+                    }
+                });
+            }
+
+            document.getElementById(`exp-box-${qIndex}`).style.display = 'block';
+        }
+
+        function evaluateTotalScore() {
+            const totalQuestions = masterQuizData.length;
+            let correctCount = 0;
+
+            for (let i = 0; i < totalQuestions; i++) {
+                if (studentScoreState[i] === true) correctCount++;
+            }
+
+            const ratio = (correctCount / totalQuestions) * 100;
+            let finalComment = "";
+
+            if (ratio < 50) {
+                finalComment = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (ratio >= 50 && ratio <= 80) {
+                finalComment = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (ratio >= 90) {
+                finalComment = "Xuất sắc tuyệt vời! Con đã đạt điểm số gần như tuyệt đối, hãy tiếp tục phát huy con nhé!";
+            } else {
+                finalComment = "Con đã hoàn thành bài thi! Hãy đọc kỹ phần giải thích của từng câu để học thêm cấu trúc nhé!";
+            }
+
+            document.getElementById('score-display').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('comment-display').innerText = finalComment;
+            document.getElementById('result-modal').classList.add('active');
+
+            if (ratio >= 80) {
+                runConfetti();
+                setTimeout(runConfetti, 300);
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.remove('active');
+            studentScoreState = {};
+            initGamifiedQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function runConfetti() {
+            for (let i = 0; i < 80; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 5,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    speedX: Math.random() * 4 - 2,
+                    speedY: Math.random() * 5 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiPieces.forEach((p, idx) => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                if (p.y > canvas.height) confettiPieces.splice(idx, 1);
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('DOMContentLoaded', () => {
+            resizeCanvas();
+            initGamifiedQuiz();
+            requestAnimationFrame(updateConfetti);
+        });
+    </script>
+</body>
+</html>
